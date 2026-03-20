@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Test de Hábitos</title>
+    <style>
+      body {
+        background-color: #1a1a2e;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 80px;
+      }
+
+      h1 { color: #e94560; }
+
+      .pregunta {
+        font-size: 22px;
+        margin-bottom: 30px;
+      }
+
+      button {
+        display: block;
+        margin: 10px auto;
+        padding: 12px 30px;
+        background-color: #16213e;
+        color: white;
+        border: 2px solid #e94560;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 350px;
+      }
+
+      button:hover { background-color: #e94560; }
+
+      #resultado {
+        font-size: 22px;
+        margin-top: 20px;
+        color: #e94560;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>¿Qué tan productivo eres?</h1>
+    <div class="pregunta" id="pregunta"></div>
+    <div id="opciones"></div>
+    <div id="resultado"></div>
+
+    <script>
+      const preguntas = [
+        {
+          texto: "¿Duermes de 7 a 8 horas?",
+          opciones: ["Sí", "A veces", "No"],
+          puntos: [2, 1, 0]
+        },
+        {
+          texto: "¿Te ejercitas frecuentemente?",
+          opciones: ["Siempre", "A veces lo hago", "Ni lo pienso"],
+          puntos: [2, 1, 0]
+        },
+        {
+          texto: "¿Piensas en tu futuro?",
+          opciones: ["Sí, tengo un plan", "A veces pero me da igual", "Nunca, puro TikTok"],
+          puntos: [2, 1, 0]
+        }
+      ];
+
+      let actual = 0;
+      let puntaje = 0;
+
+      function mostrar() {
+        let p = preguntas[actual];
+        document.getElementById("pregunta").textContent = p.texto;
+        document.getElementById("resultado").textContent = "";
+        let opciones = document.getElementById("opciones");
+        opciones.innerHTML = "";
+
+        p.opciones.forEach((op, i) => {
+          let btn = document.createElement("button");
+          btn.textContent = op;
+          btn.onclick = function() { responder(i); };
+          opciones.appendChild(btn);
+        });
+      }
+
+      function responder(i) {
+        puntaje += preguntas[actual].puntos[i];
+        actual++;
+
+        setTimeout(() => {
+          if (actual < preguntas.length) {
+            mostrar();
+          } else {
+            let mensaje = "";
+            if (puntaje === 6) mensaje = "🔥 Eres una máquina. Sigue así.";
+            else if (puntaje >= 4) mensaje = "💪 Vas bien, pero puedes más.";
+            else if (puntaje >= 2) mensaje = "⚠️ Hay cosas que mejorar.";
+            else mensaje = "😴 Necesitas un cambio serio.";
+
+            document.getElementById("pregunta").textContent = "Resultado:";
+            document.getElementById("opciones").innerHTML = "";
+            document.getElementById("resultado").textContent = mensaje;
+          }
+        }, 500);
+      }
+
+      mostrar();
+    </script>
+  </body>
+</html>
